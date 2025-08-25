@@ -1,0 +1,100 @@
+<!-- templates/userdashboard.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+</head>
+<body>
+<h2>Welcome, {{ data.name }}!</h2>
+    <p><strong>Email:</strong> {{ data.email }}</p>
+
+    <p><strong>Uploaded Document:</strong></p>
+    <a href="{{ data.document.url }}" target="_blank" download="">View Document</a>
+  
+
+
+    <!-- <p><strong>Password:</strong> {{ data.passw }}</p>  -->
+    <!-- <p><strong>id:</strong> {{ data.id }}</p>   -->
+
+    <br><br>
+
+
+     {% comment %} <a href="{% url 'query'  %}">query</a>
+     
+     {% if query %}
+     <form action="{% url 'querydata'  %}" method="post" enctype="multipart/form-data">
+     {% csrf_token %}
+     name: <input type="text" name="name" value="{{ data.name }}" readonly><br/>
+     Email: <input type="text" name="email" value="{{ data.email }}" readonly><br/>
+     query: <input type="text" name="query">
+     <input type="submit" value='query'>
+     <br/>
+     </form>
+
+     {% endif %}
+
+     <a href="{% url 'showquery'  %}">Show Query</a>
+      
+      <form action="{% url 'search' %}" method="post" style="display:inline;">
+         {% csrf_token %}
+          <input type="search" name="search" >
+          <button type="submit">search</button>
+      </form>
+    
+
+    
+{% if all_query %}
+<table border ='' cellpadding='10px' cellspacing='10px'>
+   <tr>
+      <th>s.n0</th>
+      <th>name</th>
+      <th>email</th>
+      <th>query</th>
+      <th>Edit</th>
+      <th>Delete</th>
+   </tr>
+   {% for i in all_query %}
+   <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.name }}</td>
+      <td>{{ i.email }}</td>
+      <td>{{ i.query }}</td>
+      <td>
+        <form action="{% url 'edit' %}" method="post" style="display:inline;">
+         {% csrf_token %}
+         <input type="hidden" name="query_id" value="{{ i.id }}">
+         <button type="submit">Edit</button>
+         </form>
+      </td>
+      <td>
+         <form action="{% url 'delete' %}" method="post" style="display:inline;">
+         {% csrf_token %}
+          <input type="hidden" name="query_id" value="{{ i.id }}">
+          <button type="submit">Delete</button>
+         </form>
+   </td>
+   
+
+      
+   {% endfor %}
+</table>
+
+{% endif %}
+
+     
+{% if olddata %}
+     <form action="{%  url 'updat'  %}" method="post" >
+     {% csrf_token %}
+      <input type="hidden" name="query_id" value="{{ olddata.id }}">
+     name: <input type="text" name="name" value="{{ olddata.name }}" readonly><br/>
+     Email: <input type="text" name="email" value="{{ olddata.email }}" readonly><br/>
+     query: <input type="text" name="query">
+     <input type="submit" value='update'>
+     <br/>
+     </form>
+
+     {% endif %}
+     {% endcomment %}
+    <a href="{% url 'logout' %}">Logout</a> 
+</body>
+</html>
